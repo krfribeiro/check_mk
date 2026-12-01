@@ -153,7 +153,7 @@ def _parameter_form() -> Dictionary:
 
 rule_spec_multipath_count = CheckParameters(
     name="multipath_count",
-    title=Title("ESX Multipath Count"),
+    title=Title("ESX Multipath Count (count and percentage)"),
     topic=Topic.STORAGE,
     parameter_form=_parameter_form,
     condition=HostAndItemCondition(item_title=Title("Path ID")),
