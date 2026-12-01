@@ -3,15 +3,18 @@
 
 Replaces the built-in (legacy) check ``esx_vsphere_hostsystem_multipath`` of
 Checkmk 2.4: in 2.4 an agent based v2 plug-in with the same name takes
-precedence over a legacy check, so services, history and the
-"ESX Multipath Count" ruleset (``multipath_count``) are kept.
+precedence over a legacy check, so services and history are kept.
+Levels come from the ruleset "ESX Multipath Count (count and percentage)"
+(``esx_multipath_levels``, see rulesets/), not from the built-in
+"ESX Multipath Count" (``multipath_count``).
 
 Default behaviour (no rule) is identical to the built-in check:
   * CRIT if a path is dead or unknown, WARN if a path is disabled
 
 With a "custom levels" rule only the configured levels are evaluated, now per
 path state as absolute counts and/or as a percentage of all paths of the LUN.
-Rules written with the built-in ruleset (fixed counts) keep working unchanged.
+Parameters in the format of the built-in ruleset (fixed count tuples) are
+still understood.
 """
 
 from collections.abc import Mapping, Sequence
@@ -244,6 +247,6 @@ check_plugin_esx_vsphere_hostsystem_multipath = CheckPlugin(
     sections=["esx_vsphere_hostsystem"],
     discovery_function=discover_esx_multipath,
     check_function=check_esx_multipath,
-    check_ruleset_name="multipath_count",
+    check_ruleset_name="esx_multipath_levels",
     check_default_parameters={"levels_map": None},
 )

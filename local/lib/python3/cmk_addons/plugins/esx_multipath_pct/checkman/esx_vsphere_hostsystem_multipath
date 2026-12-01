@@ -6,7 +6,8 @@ distribution: esx_multipath_pct
 description:
  This check monitors the paths of each multipath LUN on an ESX host system.
  It replaces the built-in check of the same name (package esx_multipath_pct)
- and adds percentage levels to the "ESX Multipath Count" ruleset.
+ and takes its levels from the ruleset
+ "ESX Multipath Count (count and percentage)" instead of "ESX Multipath Count".
 
  Without further configuration it returns {CRIT} if at least one
  path is {dead} or in {unknown} state and {WARN} if at least one path
@@ -16,7 +17,7 @@ description:
  path state ({active}, {dead}, {disabled}, {standby}, {unknown}) you can
  configure lower and upper levels as number of paths and/or as percentage
  of all paths of the LUN. The worst result wins.
- Rules created with the built-in ruleset (fixed counts) keep working.
+ Rules of the built-in "ESX Multipath Count" ruleset are not used anymore.
 
 discovery:
  One service is created for each multipath LUN.

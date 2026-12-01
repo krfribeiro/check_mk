@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Extended "ESX Multipath Count" ruleset (multipath_count) with percentage levels
+"""Ruleset "ESX Multipath Count (count and percentage)" (esx_multipath_levels)
 
-Overrides the built-in legacy ruleset of the same name (Checkmk 2.4 loads
-rulesets v1 plug-ins after the legacy ones and lets them replace them).
-Existing rules are migrated automatically when they are opened in the GUI;
-the check plug-in also understands the old format, so nothing has to be
-re-saved for it to keep working.
+Extended version of the built-in "ESX Multipath Count" ruleset (multipath_count)
+with percentage levels. It uses its own name because Checkmk 2.4 up to 2.4.0p15
+keeps a built-in legacy ruleset when a rulesets v1 plug-in has the same name
+(only 2.4.0p16+ lets the plug-in replace it). Rules of the built-in ruleset no
+longer apply once this package is active and have to be recreated here.
 """
 
 from collections.abc import Mapping, Sequence
@@ -151,8 +151,8 @@ def _parameter_form() -> Dictionary:
     )
 
 
-rule_spec_multipath_count = CheckParameters(
-    name="multipath_count",
+rule_spec_esx_multipath_levels = CheckParameters(
+    name="esx_multipath_levels",
     title=Title("ESX Multipath Count (count and percentage)"),
     topic=Topic.STORAGE,
     parameter_form=_parameter_form,
