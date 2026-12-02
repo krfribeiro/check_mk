@@ -1,0 +1,29 @@
+title: Cisco devices: Power consumption (watts)
+agents: snmp
+catalog: hw/network/cisco
+license: GPLv2
+distribution: cisco_power_watts
+description:
+ Monitors the power sensors of Cisco devices that report watts in the
+ CISCO-ENTITY-SENSOR-MIB (entSensorType = watts), e.g. the input and output
+ power of the power supplies on Nexus, Catalyst 9000 or ASR/ISR routers.
+ The value is shown in W and stored in the metric "power".
+
+ By default the thresholds of the device (entSensorThresholdTable) are used:
+ severity minor gives {WARN}, major/critical gives {CRIT}. Upper and lower
+ levels can be set with the rule "Cisco power consumption (watts)"; they replace
+ the device thresholds for that direction. The device thresholds can also be
+ switched off.
+
+ If the device reports the sensor as unavailable the service is {UNKNOWN},
+ if it reports it as non-operational the service is {CRIT}.
+
+ The built-in check "Power" (cisco_power) only shows the state of the power
+ supplies and "FRU power usage" the power budget (amps x nominal voltage).
+
+item:
+ The entPhysicalName of the sensor (with the sensor index appended if the name
+ is not unique).
+
+discovery:
+ One service is created for each watts sensor with status ok.
